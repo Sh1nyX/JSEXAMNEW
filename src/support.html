@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Support - Exam Work Shop</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div class="site-background">
+
+    <div class="site-frame">
+
+        <!-- ===== HEADER (как в index.html) ===== -->
+        <header class="site-header">
+            <!-- PROFILE PANEL -->
+            <div class="profile-panel" id="profile-panel">
+                <!-- Основной вид (меню) -->
+                <div class="profile-panel-inner" id="profile-main-view">
+                    <div class="profile-panel-header">
+                        <div class="profile-avatar-wrapper">
+                            <img src="/src/images/defaultprofile.svg" alt="Profile" class="profile-avatar-image">
+                        </div>
+                        <div class="profile-login-name" id="profile-login-name">Guest</div>
+                    </div>
+
+                    <button class="profile-panel-item">Profile settings</button>
+                    <button class="profile-panel-item" id="profile-orders-btn">Orders</button>
+                    <button class="profile-panel-item" id="profile-cart-btn">Can (cart)</button>
+                    <button class="profile-panel-item" id="profile-coupons-btn">Discount coupons</button>
+                    <button class="profile-panel-item" id="profile-settings-btn">Settings</button>
+                    <button class="profile-panel-item" id="profile-moderator-btn">Moderator panel</button>
+
+                    <div class="profile-panel-footer">
+                        <button class="profile-footer-btn" id="profile-login-btn">Log in</button>
+                        <button class="profile-footer-btn" id="profile-signup-btn">Sign up</button>
+                        <button class="profile-footer-btn profile-footer-btn--full" id="profile-logout-btn">Log out</button>
+                    </div>
+                </div>
+
+                <!-- Экран с купонами -->
+                <div class="profile-panel-inner profile-panel-coupons" id="profile-coupons-view">
+                    <div class="profile-panel-header">
+                        <div class="profile-login-name">Your coupons</div>
+                    </div>
+
+                    <div id="profile-coupons-list" class="profile-coupons-list">
+                        <!-- сюда JS вставит купоны -->
+                    </div>
+
+                    <div class="profile-panel-footer">
+                        <button class="profile-footer-btn profile-footer-btn--full" id="profile-coupons-back-btn">
+                            Back
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Настройки (change login) -->
+                <div class="profile-panel-inner profile-panel-settings" id="profile-settings-view">
+                    <div class="profile-panel-header">
+                        <div class="profile-login-name">Settings</div>
+                    </div>
+
+                    <form id="profile-change-login-form" class="profile-settings-form">
+                        <label>
+                            <span>Current login</span>
+                            <input type="text" id="settings-current-login">
+                        </label>
+
+                        <label>
+                            <span>New login</span>
+                            <input type="text" id="settings-new-login">
+                        </label>
+
+                        <label>
+                            <span>Password</span>
+                            <input type="password" id="settings-password">
+                        </label>
+
+                        <div class="profile-form-error" id="settings-error"></div>
+                        <div class="profile-form-error" id="settings-success" style="color: #0a7a0a;"></div>
+
+                        <div class="profile-form-actions">
+                            <button type="button" id="profile-settings-back-btn">Back</button>
+                            <button type="submit">Change login</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Вид с формой логина/регистрации -->
+                <div class="profile-panel-inner profile-panel-form" id="profile-form-view">
+                    <div class="profile-panel-header">
+                        <div class="profile-avatar-wrapper">
+                            <img src="/src/images/defaultprofile.svg" alt="Profile" class="profile-avatar-image">
+                        </div>
+                        <div class="profile-login-name" id="profile-form-title">Log in</div>
+                    </div>
+
+                    <form id="profile-auth-form" class="profile-auth-form">
+                        <label>
+                            <span>Username</span>
+                            <input type="text" id="auth-username" autocomplete="username">
+                        </label>
+
+                        <label>
+                            <span>Password</span>
+                            <input type="password" id="auth-password" autocomplete="current-password">
+                        </label>
+
+                        <label id="auth-password-repeat-wrapper">
+                            <span>Repeat password</span>
+                            <input type="password" id="auth-password-repeat" autocomplete="new-password">
+                        </label>
+
+                        <div class="profile-form-error" id="profile-form-error"></div>
+
+                        <div class="profile-form-actions">
+                            <button type="button" id="profile-form-back-btn">Back</button>
+                            <button type="submit" id="profile-form-submit-btn">Log in</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="header-inner">
+                <a href="/" class="logo-link">S</a>
+
+                <nav class="main-nav">
+                    <button class="nav-btn" id="nav-support-btn">Support</button>
+                </nav>
+
+                <form class="search-form">
+                    <input type="text" id="search-input" placeholder="Search...">
+                </form>
+
+                <button class="profile-btn">
+                    <img src="/src/images/defaultprofile.svg" alt="Profile" class="profile-avatar-image">
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== СТРАНИЦА SUPPORT ===== -->
+        <section class="support-section">
+            <h2 class="support-title">Support center</h2>
+
+            <!-- Информация о логине / предупреждение -->
+            <div class="support-login-info">
+                <span id="support-login-warning" class="support-login-warning"></span>
+                <span id="support-login-user" class="support-login-user"></span>
+            </div>
+
+            <div class="support-form-wrapper" id="support-form-wrapper">
+                <form id="support-form" class="support-form">
+                    <label class="support-field">
+                        <span>Report topic</span>
+                        <select id="support-topic">
+                            <option value="">Select issue type...</option>
+                            <option value="Site problem">Problem with site</option>
+                            <option value="Purchase problem">Problem with purchase</option>
+                            <option value="Refund request">Refund request</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </label>
+
+                    <label class="support-field support-field--full">
+                        <span>Describe your issue</span>
+                        <textarea id="support-message" rows="7" maxlength="1000"></textarea>
+                        <div class="support-counter" id="support-counter">0 / 1000</div>
+                    </label>
+
+                    <div class="support-error" id="support-error"></div>
+
+                    <div class="support-actions">
+                        <button type="button" id="support-cancel-btn">Cancel</button>
+                        <button type="submit" id="support-submit-btn">Send report</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="support-success" id="support-success" style="display:none;">
+                <p>Your report has been sent successfully.</p>
+                <p id="support-countdown">Redirecting to main page in 5 seconds...</p>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/support.js"></script>
+</body>
+</html>
